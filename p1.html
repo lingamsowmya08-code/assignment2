@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Grid</title>
+    <style>
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 10px;
+            margin: 50px;
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: white;
+            font-family: Arial, sans-serif;
+            border-radius: 8px;
+        }
+
+        /* Colors for each box */
+        #b1 { background: #e67e22; }
+        #b2 { background: #8e44ad; }
+        #b3 { background: #e84393; }
+        #b4 { background: #00cec9; }
+        #b5 { background: #2ecc71; }
+        #b6 { background: #0984e3; }
+        #b7 { background: #c0392b; }
+        #b8 { background: #00a8ff; }
+        #b9 { background: #fab1a0; }
+    </style>
+</head>
+<body>
+
+<div class="grid">
+    <div class="box" id="b1">7</div>
+    <div class="box" id="b2">5</div>
+    <div class="box" id="b3">2</div>
+
+    <div class="box" id="b4">8</div>
+    <div class="box" id="b5">6</div>
+    <div class="box" id="b6">3</div>
+
+    <div class="box" id="b7">9</div>
+    <div class="box" id="b8">1</div>
+    <div class="box" id="b9">4</div>
+</div>
+
+</body>
+</html>

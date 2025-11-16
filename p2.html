@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weekly Schedule (Fixed)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* Basic page */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #fff8e6;
+      margin: 20px;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 6px 0 18px;
+      font-size: 34px;
+      color: #2b2b2b;
+      letter-spacing: 1px;
+    }
+
+    /* Grid container:
+       First column = times (fixed width).
+       Next 5 columns = weekdays (flexible).
+    */
+    .schedule {
+      display: grid;
+      grid-template-columns: 120px repeat(5, 1fr);
+      gap: 12px;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Day header cells (occupy row 1, columns 2..6) */
+    .day-header {
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .day-header:nth-child(2) { background: #ffd6e0; } /* Mon */
+    .day-header:nth-child(3) { background: #fff1b8; } /* Tue */
+    .day-header:nth-child(4) { background: #d6f5e6; } /* Wed */
+    .day-header:nth-child(5) { background: #d7f0ff; } /* Thu */
+    .day-header:nth-child(6) { background: #f6d7ff; } /* Fri */
+
+    /* Time column cells */
+    .time-cell {
+      background: #dff3ef;
+      padding: 10px;
+      border-radius: 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Each "slot" box for a day at a particular time */
+    .slot {
+      height: 36px;
+      border-radius: 999px; /* pill shape */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #222;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06) inset;
+    }
+
+    /* pastel color palette for slots */
+    .slot.pink  { background: #ffd7e0; }
+    .slot.yellow{ background: #fff0b3; }
+    .slot.green { background: #dff6ea; }
+    .slot.blue  { background: #def0ff; }
+
+    /* A bigger note area at the bottom (spans all columns) */
+    .note {
+      grid-column: 1 / -1; /* span full width */
+      background: #e8f5ff;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Small screen friendly: stack columns */
+    @media (max-width: 700px) {
+      .schedule {
+        grid-template-columns: 90px repeat(1, 1fr);
+      }
+      /* we'll show day headers as a stacked list on small screens */
+      .day-header { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Weekly Schedule</h1>
+
+  <div class="schedule">
+
+    <!-- Top-left empty place (above times) -->
+    <div style="visibility:hidden"></div>
+
+    <!-- Day headers -->
+    <div class="day-header">Monday</div>
+    <div class="day-header">Tuesday</div>
+    <div class="day-header">Wednesday</div>
+    <div class="day-header">Thursday</div>
+    <div class="day-header">Friday</div>
+
+    <!-- Time row 08:00 -->
+    <div class="time-cell">08:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 09:00 -->
+    <div class="time-cell">09:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 10:00 -->
+    <div class="time-cell">10:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 11:00 -->
+    <div class="time-cell">11:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 12:00 -->
+    <div class="time-cell">12:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 13:00 -->
+    <div class="time-cell">13:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 14:00 -->
+    <div class="time-cell">14:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 15:00 -->
+    <div class="time-cell">15:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- 16:00 -->
+    <div class="time-cell">16:00</div>
+    <div class="slot pink"> </div>
+    <div class="slot yellow"> </div>
+    <div class="slot green"> </div>
+    <div class="slot blue"> </div>
+    <div class="slot pink"> </div>
+
+    <!-- Note area spanning full width -->
+    <div class="note">
+      <strong>Note:</strong> 
+    </div>
+
+  </div>
+
+</body>
+</html>
